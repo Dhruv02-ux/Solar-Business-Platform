@@ -18,9 +18,12 @@ import type {
   VideoItem,
 } from "@/lib/types";
 
-const IS_SERVERLESS =
-  process.env.VERCEL === "1" ||
-  Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL ||
+    process.env.VERCEL_ENV ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.NOW_REGION
+);
 
 const DATA_DIR = IS_SERVERLESS
   ? path.join(os.tmpdir(), "solar-data")
