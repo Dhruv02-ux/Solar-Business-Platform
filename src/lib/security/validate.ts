@@ -35,7 +35,7 @@ export const leadSubmitSchema = z.object({
     .nullable(),
   message: z.string().trim().max(1500).optional().default(""),
   consentGiven: z.literal(true, {
-    errorMap: () => ({ message: "Please confirm permission to be contacted" }),
+    message: "Please confirm permission to be contacted",
   }),
   source: z.string().trim().max(60).optional().default("website_form"),
   // Honeypot anti-spam field — must be empty
