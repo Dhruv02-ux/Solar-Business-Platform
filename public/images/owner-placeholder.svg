@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D2B26"/>
+      <stop offset="100%" stop-color="#071815"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="300" cy="240" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <rect width="600" height="720" fill="url(#glow)"/>
+  <circle cx="300" cy="270" r="96" fill="#173D36" stroke="#2D6A5E" stroke-width="2"/>
+  <path d="M132 612C132 496 207 424 300 424C393 424 468 496 468 612V720H132V612Z" fill="#173D36" stroke="#2D6A5E" stroke-width="2"/>
+  <circle cx="300" cy="270" r="144" stroke="#86E047" stroke-opacity="0.18" stroke-dasharray="6 8" stroke-width="1.5"/>
+  <text x="300" y="655" text-anchor="middle" fill="#9DB5AE" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="1.5">OWNER PORTRAIT SLOT</text>
+  <text x="300" y="682" text-anchor="middle" fill="#64857C" font-family="system-ui, sans-serif" font-size="13">Upload authentic photograph via Admin CMS</text>
+</svg>

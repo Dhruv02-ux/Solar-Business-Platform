@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   Centralized Design Tokens — Inspired by SunEco (light), NavikX (dark forest),
+   Sunex (balanced emerald), and HelioGrid Works (commercial solar amber).
+   Change tokens here to update the entire platform consistently.
+   ============================================================================ */
+
+:root {
+  --bg: #f6f8f5;
+  --bg-subtle: #edf2ec;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-dark-band: #0a201c;
+  --fg: #0c1d1a;
+  --fg-muted: #465b55;
+  --fg-inverse: #f2f8f5;
+  --primary: #15803d;
+  --primary-hover: #166534;
+  --primary-soft: #e6f4ea;
+  --primary-fg: #ffffff;
+  --lime: #7bd63a;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-soft: #fef3c7;
+  --accent-fg: #ffffff;
+  --border: #dde5df;
+  --border-strong: #c4d2c8;
+  --ring: #16a34a;
+  --danger: #dc2626;
+  --radius-card: 1rem;
+  --radius-btn: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(13, 31, 28, 0.04), 0 8px 24px -12px rgba(13, 31, 28, 0.08);
+  --shadow-elevated: 0 16px 40px -16px rgba(13, 31, 28, 0.16);
+}
+
+.dark {
+  --bg: #071614;
+  --bg-subtle: #0b201c;
+  --surface: #0e2622;
+  --surface-elevated: #12312b;
+  --surface-dark-band: #05110f;
+  --fg: #f3f9f6;
+  --fg-muted: #b6cec6;
+  --fg-inverse: #f3f9f6;
+  --primary: #84e044;
+  --primary-hover: #9be862;
+  --primary-soft: rgba(132, 224, 68, 0.14);
+  --primary-fg: #071614;
+  --lime: #84e044;
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-fg: #071614;
+  --border: #1a3b34;
+  --border-strong: #27544a;
+  --ring: #84e044;
+  --danger: #f87171;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -14px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 20px 50px -16px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-dark-band: var(--surface-dark-band);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-lime: var(--lime);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="hi"] body {
+  line-height: 1.68;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+/* Subtle atmospheric radial hero lighting */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 35%, rgba(22, 163, 74, 0.13), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(245, 158, 11, 0.08), transparent 70%),
+    var(--bg);
+}
+
+.dark .hero-atmosphere {
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 35%, rgba(132, 224, 68, 0.14), transparent 72%),
+    radial-gradient(ellipse 45% 40% at 12% 15%, rgba(34, 197, 94, 0.09), transparent 70%),
+    var(--bg);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Subtle architectural grid background utility */
+.solar-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(21, 128, 61, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 128, 61, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .solar-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(132, 224, 68, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 224, 68, 0.055) 1px, transparent 1px);
+}
+
+/* Lightweight scroll-triggered reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dynamic Hero Slideshow & Kinetic Word Motion */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes wordSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-ken-burns {
+  animation: kenBurnsSlow 3.4s ease-out forwards;
+}
+
+.word-kinetic {
+  animation: wordSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-progress-bar {
+  animation: slideProgress 3s linear forwards;
+}
+
+.float-gentle {
+  animation: floatGentle 3.8s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle animated underline accent for hero rotating words */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.7; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1.03); }
+}
+
+.kinetic-underline {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Smooth horizontal snap scrolling for mobile portrait carousels */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.snap-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ensure smooth readable scroll motion without freezing slideshows on Windows */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* Card shadow utilities */
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Dedicated print layout for Quotations (PDF via Browser Print) */
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

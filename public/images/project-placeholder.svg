@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="projBg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C2420"/>
+      <stop offset="100%" stop-color="#071614"/>
+    </linearGradient>
+    <linearGradient id="cellGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E4D45"/>
+      <stop offset="100%" stop-color="#0F2C27"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#projBg)"/>
+  <g opacity="0.25">
+    <path d="M0 360H800M0 400H800M0 440H800" stroke="#86E047" stroke-width="1"/>
+  </g>
+  <polygon points="180,320 340,180 620,180 540,320" fill="url(#cellGrad)" stroke="#40917E" stroke-width="2"/>
+  <path d="M295,180 L215,320 M380,180 L300,320 M465,180 L385,320 M545,180 L470,320 M280,226 L594,226 M230,273 L568,273" stroke="#86E047" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="650" cy="110" r="38" fill="#F59E0B" fill-opacity="0.18"/>
+  <circle cx="650" cy="110" r="22" fill="#F59E0B" fill-opacity="0.45"/>
+  <text x="400" y="405" text-anchor="middle" fill="#D4E8E1" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="1.2">PROJECT PHOTOGRAPH PLACEHOLDER</text>
+  <text x="400" y="432" text-anchor="middle" fill="#7D9F96" font-family="system-ui, sans-serif" font-size="13">Replace with verified site installation photos in Admin CMS</text>
+</svg>

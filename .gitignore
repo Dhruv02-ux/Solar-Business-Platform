@@ -1,0 +1,25 @@
+﻿# Dependencies
+node_modules/
+.cache/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment & secrets (exclude ALL .env files from GitHub)
+.env
+.env.*
+
+# Local preview runtime data & uploads (contains leads/auth hashes)
+data/
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db
