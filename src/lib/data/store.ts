@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { INITIAL_SEED_DATA } from "./seed-data";
+import { isSupabaseReady } from "@/lib/integrations/supabase";
 import type {
   Article,
   Lead,
@@ -16,10 +18,17 @@ import type {
   VideoItem,
 } from "@/lib/types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const IS_SERVERLESS =
+  process.env.VERCEL === "1" ||
+  Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "solar-data")
+  : path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "local-store.json");
 
-import { isSupabaseReady } from "@/lib/integrations/supabase";
+/** In-memory fallback cache so read-only/ephemeral serverless runtimes never crash */
+let memoryStore: StoreDatabase | null = null;
 
 export function isSupabaseConfigured(): boolean {
   return isSupabaseReady();
@@ -31,32 +40,57 @@ export function isSupabaseConfigured(): boolean {
  */
 let writeQueue: Promise<unknown> = Promise.resolve();
 
+async function persistStoreSafely(db: StoreDatabase): Promise<void> {
+  memoryStore = db;
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const tmpPath = `${STORE_PATH}.${crypto.randomUUID()}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(db, null, 2), "utf-8");
+    await fs.rename(tmpPath, STORE_PATH);
+  } catch (err) {
+    // Gracefully keep serving from in-memory store on read-only filesystems (e.g. Vercel)
+    console.warn(
+      "[store] Filesystem write skipped (falling back to memory):",
+      err instanceof Error ? err.message : String(err)
+    );
+  }
+}
+
 async function ensureStoreFile(): Promise<StoreDatabase> {
   try {
     const raw = await fs.readFile(STORE_PATH, "utf-8");
     const parsed = JSON.parse(raw) as StoreDatabase;
+    memoryStore = parsed;
     return parsed;
   } catch {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(STORE_PATH, JSON.stringify(INITIAL_SEED_DATA, null, 2), "utf-8");
-    return structuredClone(INITIAL_SEED_DATA);
+    if (memoryStore) {
+      return memoryStore;
+    }
+    const seed = structuredClone(INITIAL_SEED_DATA);
+    memoryStore = seed;
+    await persistStoreSafely(seed);
+    return seed;
   }
 }
 
 export async function readStore(): Promise<StoreDatabase> {
-  return ensureStoreFile();
+  try {
+    return await ensureStoreFile();
+  } catch {
+    if (!memoryStore) {
+      memoryStore = structuredClone(INITIAL_SEED_DATA);
+    }
+    return memoryStore;
+  }
 }
 
 export async function updateStore<T>(
   mutator: (db: StoreDatabase) => T | Promise<T>
 ): Promise<T> {
   const run = async () => {
-    const db = await ensureStoreFile();
+    const db = structuredClone(await readStore());
     const result = await mutator(db);
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const tmpPath = `${STORE_PATH}.${crypto.randomUUID()}.tmp`;
-    await fs.writeFile(tmpPath, JSON.stringify(db, null, 2), "utf-8");
-    await fs.rename(tmpPath, STORE_PATH);
+    await persistStoreSafely(db);
     return result;
   };
   const next = writeQueue.then(run, run);
